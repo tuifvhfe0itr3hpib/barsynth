@@ -63,6 +63,26 @@ the axis numbers on the right.
 The words were written by an AI model and have not yet been checked by an Arabic
 reader. Numbers use the digits 0 to 9, not ٠ to ٩.
 
+## Worn charts
+
+A program that reads clean charts perfectly may fail on a crooked scan. This
+makes a damaged copy of a folder of charts, and moves the labelled boxes to
+match:
+
+```
+barsynth-wear charts worn --kind tilt --level 3
+```
+
+![One chart damaged in eight ways, with its bars still boxed](docs/wear.png)
+
+The kinds are `jpeg`, `blur`, `lowres` (a small picture enlarged), `noise`,
+`faded`, `shadow`, `tilt` (crooked on a scanner) and `angle` (photographed from
+one side). Levels go from 1 (light) to 5 (heavy). At level 5 some charts can't be
+read by a person either.
+
+It works on any folder with PNG files in `images/`, with or without a
+`coco.json`. In Python, use `wear(image, "tilt", level=3)`.
+
 ## What varies
 
 Number of bars, values, category names, fonts, colours, image size and
@@ -76,7 +96,14 @@ resolution, grid lines, borders, label rotation, titles and printed values.
   your reader on real ones too.
 - Trick charts are only in English.
 - The same seed gives the same chart only with the same matplotlib version.
-- The box around a rotated label is upright, so it includes some empty space.
+- The box around a rotated label or a tilted bar is upright, so it includes some
+  empty space.
+- On a tilted chart the axis lines aren't level. A tick's `y` is its height at the
+  side of the plot area where the axis numbers are.
+- `tilt` and `angle` can't move COCO segmentations or keypoints. They stop with an
+  error if there are any.
+- The damage is simulated. For more effects, see
+  [Augraphy](https://github.com/sparkfish/augraphy).
 
 ## How it was made
 

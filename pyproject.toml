@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "barsynth"
-version = "0.2.0"
+version = "0.3.0"
 description = "Random bar chart images with exact values and pixel positions, for training and testing chart readers."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,13 +12,14 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Rayan" }]
 keywords = ["bar chart", "synthetic data", "dataset", "object detection", "chart extraction"]
-dependencies = ["matplotlib>=3.8"]
+dependencies = ["matplotlib>=3.8", "numpy>=1.23", "pillow>=10.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8"]
 
 [project.scripts]
 barsynth = "barsynth.__main__:main"
+barsynth-wear = "barsynth._wear_command:main"
 
 [tool.ruff]
 line-length = 110
