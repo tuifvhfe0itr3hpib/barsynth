@@ -9,9 +9,10 @@ drawing itself, so there is no hand labelling and no third-party data.
 
 ## Use it
 
-Install from this folder with `pip install .`, then write a dataset:
+Install it, then write a dataset:
 
 ```
+pip install git+https://github.com/tuifvhfe0itr3hpib/barsynth
 barsynth charts --count 1000 --seed 0
 ```
 
